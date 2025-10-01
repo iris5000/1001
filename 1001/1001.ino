@@ -25,8 +25,12 @@ const int buttonPin = 2;
 const int RledPin = 3;
 const int GledPin = 4;
 const int BledPin = 5;
+
 int buttonState = 0;
 int ledcolor = 0;
+
+bool ButtonPressed = false;
+String currentcolor = "led";
 // the setup function runs once when you press reset or power the board
 void setup() {
   // initialize digital pin LED_BUILTIN as an output.
@@ -34,59 +38,75 @@ void setup() {
   pinMode(GledPin, OUTPUT);
   pinMode(BledPin, OUTPUT);
   pinMode(buttonPin, INPUT);
+  Serial.begin(9600);
 }
 
 // the loop function runs over and over again forever
 void loop() {
   buttonState = digitalRead(buttonPin);
+  Serial.print("Current Color: ");
+  Serial.println(currentcolor);
 
-  if(buttonState == HIGH){
+  if(buttonState == HIGH && !ButtonPressed){
     ledcolor = ledcolor + 1;
-    delay(100);
+    ButtonPressed = true;
+    //delay(100);
   }
+  if(buttonState == LOW && ButtonPressed){
+    ButtonPressed = false;
+  }
+
   if(ledcolor == 0){
+    currentcolor = "LED off";
     digitalWrite(RledPin, HIGH);
     digitalWrite(GledPin, HIGH);
     digitalWrite(BledPin, HIGH);
   }
   else if (ledcolor == 1){
     //red
+    currentcolor = "Red";
     digitalWrite(RledPin, LOW);
     digitalWrite(GledPin, HIGH);
     digitalWrite(BledPin, HIGH);
   }
   else if (ledcolor == 2){
     //green
+    currentcolor = "Green";
     digitalWrite(RledPin, HIGH);
     digitalWrite(GledPin, LOW);
     digitalWrite(BledPin, HIGH);
   }
   else if (ledcolor == 3){
     //blue
+    currentcolor = "Blue";
     digitalWrite(RledPin, HIGH);
     digitalWrite(GledPin, HIGH);
     digitalWrite(BledPin, LOW);
   }
   else if (ledcolor == 4){
-    //
+    //yellow
+    currentcolor = "Yellow";
     digitalWrite(RledPin, LOW);
     digitalWrite(GledPin, LOW);
     digitalWrite(BledPin, HIGH);
   }
   else if (ledcolor == 5){
     //PURPLE
+    currentcolor = "Purple";
     digitalWrite(RledPin, LOW);
     digitalWrite(GledPin, HIGH);
     digitalWrite(BledPin, LOW);
   }
   else if (ledcolor == 6){
     //CYAN
+    currentcolor = "Cyan";
     digitalWrite(RledPin, HIGH);
     digitalWrite(GledPin, LOW);
     digitalWrite(BledPin, LOW);
   }
   else if (ledcolor == 7){
     //WHITE
+    currentcolor = "White";
     digitalWrite(RledPin, LOW);
     digitalWrite(GledPin, LOW);
     digitalWrite(BledPin, LOW);
